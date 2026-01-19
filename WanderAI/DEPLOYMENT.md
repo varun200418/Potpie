@@ -1,42 +1,8 @@
 # Deployment Guide
 
-This guide covers how to deploy the WanderAI application using Docker (recommended) or individually on cloud platforms.
+This guide covers how to deploy the WanderAI application to cloud platforms.
 
-## 🐳 Docker Deployment (Recommended)
-
-The easiest way to run WanderAI is using Docker Compose. This will start both the frontend and backend services with a single command.
-
-### Prerequisites
-*   [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
-*   An OpenAI API Key.
-
-### Steps
-
-1.  **Configure Environment**:
-    Ensure your `backend/.env` file contains your OpenAI API key:
-    ```env
-    OPENAI_API_KEY=sk-your-api-key-here
-    ```
-
-2.  **Run with Docker Compose**:
-    From the root of the project (where `docker-compose.yml` is located), run:
-
-    ```bash
-    docker-compose up --build
-    ```
-
-3.  **Access the App**:
-    *   **Frontend**: Open [http://localhost:3000](http://localhost:3000).
-    *   **Backend API**: Running at [http://localhost:8000](http://localhost:8000).
-
-To stop the application, press `Ctrl+C` or run:
-```bash
-docker-compose down
-```
-
----
-
-## ☁️ Cloud Deployment
+## ☁️ Cloud Deployment (Live)
 
 ### Scenario: Railway Backend + Vercel Frontend
 
@@ -95,5 +61,5 @@ Suitable providers: **Vercel** (recommended), **Netlify**.
 
 ## ⚠️ Important Notes
 
-*   **CORS**: Ensure `FRONTEND_URL` in backend matches your actual frontend domain to avoid CORS errors.
+*   **CORS**: `backend/main.py` is configured to allow all Vercel subdomains (`https://*.vercel.app`), so you shouldn't face CORS issues.
 *   **API URL**: Ensure `NEXT_PUBLIC_API_URL` in frontend points to your active backend.
