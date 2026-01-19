@@ -24,6 +24,7 @@ export default function Home() {
 
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      console.log("Attempting to connect to backend at:", apiUrl);
       const response = await fetch(`${apiUrl}/api/plan`, {
         method: "POST",
         headers: {

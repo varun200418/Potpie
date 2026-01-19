@@ -38,7 +38,35 @@ docker-compose down
 
 ## ☁️ Cloud Deployment
 
-You can also deploy the frontend and backend separately to cloud providers.
+### Scenario: Railway Backend + Vercel Frontend
+
+Since you have already deployed the backend to Railway, follow these steps to deploy the frontend and connect them.
+
+#### 1. Prepare for Deployment
+*   Push your code to a Git repository (GitHub/GitLab/Bitbucket).
+
+#### 2. Deploy Frontend to Vercel
+1.  Go to [Vercel](https://vercel.com) and "Add New Project".
+2.  Import your `WanderAI` repository.
+3.  Set the **Root Directory** to `frontend`.
+4.  **Environment Variables**:
+    *   Add a new variable named `NEXT_PUBLIC_API_URL`.
+    *   Value: `https://potpie-production.up.railway.app` (This is your actual backend URL).
+5.  Click **Deploy**.
+
+#### 3. Connect Backend to Frontend
+Once the Vercel deployment completes, you will get a production URL (e.g., `https://wanderai.vercel.app`).
+
+1.  Go back to your **Railway** project dashboard.
+2.  Select your Backend service.
+3.  Go to **Variables**.
+4.  Add/Update the `FRONTEND_URL` variable.
+    *   Value: `https://potpie-nine.vercel.app` (This is your actual frontend URL).
+5.  Redeploy the backend service if it doesn't automatically restart.
+
+---
+
+## ☁️ General Cloud Deployment
 
 ### Backend (FastAPI)
 Suitable providers: **Render**, **Railway**, **Fly.io**, **Heroku**.
@@ -67,5 +95,5 @@ Suitable providers: **Vercel** (recommended), **Netlify**.
 
 ## ⚠️ Important Notes
 
-*   **CORS**: If deploying separately, ensure you update the `backend/main.py` CORS settings to allow requests from your deployed frontend domain.
-*   **API URL**: The frontend needs to know where the backend is. Locally, this is `http://localhost:8000`. In production, you must set the `NEXT_PUBLIC_API_URL` environment variable for the frontend build.
+*   **CORS**: Ensure `FRONTEND_URL` in backend matches your actual frontend domain to avoid CORS errors.
+*   **API URL**: Ensure `NEXT_PUBLIC_API_URL` in frontend points to your active backend.

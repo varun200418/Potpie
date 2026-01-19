@@ -12,6 +12,10 @@ from agent import agent, UserPreferences, Itinerary
 
 from fastapi.middleware.cors import CORSMiddleware
 
+# Debug: Print the allowed origin
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+print(f"Server starting. Allowing CORS from: {frontend_url}")
+
 app = FastAPI(title="WanderAI API")
 
 app.add_middleware(
