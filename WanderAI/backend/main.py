@@ -13,14 +13,15 @@ from agent import agent, UserPreferences, Itinerary
 from fastapi.middleware.cors import CORSMiddleware
 
 # Debug: Print the allowed origin
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
-print(f"Server starting. Allowing CORS from: {frontend_url}")
-
 app = FastAPI(title="WanderAI API")
 
+# Configure CORS
+# We use a regex to allow all Vercel deployments (production and preview) to access the backend.
+# We also allow localhost for local development.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.getenv("FRONTEND_URL", "http://localhost:3000")],
+    allow_origins=["http://localhost:3000"],
+    allow_origin_regex="https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
