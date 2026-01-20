@@ -1,3 +1,6 @@
+For Live link of the app deployment use this -> https://potpie-qyyf85wb2-d-varuns-projects.vercel.app/
+
+
 # WanderAI - AI Travel Itinerary Planner
 
 WanderAI is an intelligent travel agent application that generates personalized travel itineraries based on your preferences, budget, and destination.
@@ -100,3 +103,4 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 2.  Go to `http://localhost:3000`.
 3.  Enter your destination, duration, interests, and budget.
 4.  Click "Plan Trip" to generate your AI-curated itinerary.
+
